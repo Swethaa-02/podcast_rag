@@ -1,0 +1,22 @@
+# Python Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Local database and raw audio/video files
+data/
+version_check.txt
+
+# Environment variables containing sensitive API keys
+.env
+
+# Python compilation cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Operating system files
+.DS_Store
+Thumbs.db

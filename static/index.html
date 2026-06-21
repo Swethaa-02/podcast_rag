@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podcast & Lecture RAG Finder</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Header / Ingestion Section -->
+        <header class="glass-panel main-header">
+            <div class="brand">
+                <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                <div class="brand-text">
+                    <h1>Podcast RAG</h1>
+                    <p>Timestamp-Grounded Video Search</p>
+                </div>
+            </div>
+            
+            <div class="ingest-box">
+                <div class="input-wrapper">
+                    <i class="fa-brands fa-youtube input-icon"></i>
+                    <input type="text" id="youtube-url-input" placeholder="Paste YouTube URL (e.g. https://www.youtube.com/watch?v=...)">
+                </div>
+                <button id="ingest-btn" class="primary-btn">
+                    <span class="btn-text">Ingest Episode</span>
+                    <i class="fa-solid fa-cloud-arrow-down icon-slide"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Progress Banner -->
+        <div id="progress-banner" class="glass-panel progress-banner hidden">
+            <div class="spinner"></div>
+            <div class="progress-details">
+                <p id="progress-message">Initializing Ingestion...</p>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+            <button id="cancel-progress-btn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Main Workspace (Player + RAG Chat) -->
+        <main class="workspace">
+            
+            <!-- Left Panel: Media Player -->
+            <section class="glass-panel player-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-video panel-icon"></i>
+                    <h2 id="video-title-header">No Video Loaded</h2>
+                </div>
+                <div class="player-container">
+                    <!-- YouTube Iframe Embed API container -->
+                    <div id="youtube-player"></div>
+                    <div id="player-placeholder" class="player-placeholder">
+                        <i class="fa-brands fa-youtube placeholder-logo"></i>
+                        <p>Ingest a video or perform a search to load the video player.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: AI Search Chat -->
+            <section class="glass-panel chat-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-comments panel-icon"></i>
+                    <h2>AI Assistant</h2>
+                </div>
+                
+                <div class="chat-history" id="chat-history">
+                    <!-- Welcome message -->
+                    <div class="chat-message assistant">
+                        <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="message-content">
+                            <p>Hi! I can answer questions using the transcripts of your ingested podcasts and lectures.</p>
+                            <p>Try asking a question once you've loaded some content, and I'll give you answers complete with clickable timestamp references!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input Form -->
+                <div class="chat-input-area">
+                    <div class="input-wrapper">
+                        <input type="text" id="chat-input" placeholder="Ask a question about the video transcripts...">
+                        <button id="search-btn" class="send-btn">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <!-- YouTube IFrame Player API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- Main Script File -->
+    <script src="/static/main.js"></script>
+</body>
+</html>

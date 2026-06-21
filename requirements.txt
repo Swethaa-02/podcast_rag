@@ -1,0 +1,11 @@
+# Backend dependencies for Podcast RAG (Free/Local Setup)
+yt-dlp>=2023.7.6
+ffmpeg-python>=0.2.0
+faster-whisper>=0.10.0
+qdrant-client>=1.6.0
+sentence-transformers>=2.2.2
+google-generativeai>=0.3.0
+python-dotenv>=1.0.0
+fastapi>=0.100.0
+uvicorn>=0.22.0
+pydantic>=2.0
